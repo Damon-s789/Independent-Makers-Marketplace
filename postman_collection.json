@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "Independent Makers Marketplace - Lab 02",
+    "description": "API verification collection for SellerProfile and Product endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "sellerId",
+      "value": "1"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Seller Profiles",
+      "item": [
+        {
+          "name": "Create Seller Profile (Clay Studio)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shopName\": \"Clay Studio\",\n  \"email\": \"clay@example.test\",\n  \"shopDescription\": \"Makes ceramic kitchenware\",\n  \"makerCategories\": [\"ceramics\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Create Seller Profile - Duplicate Email (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shopName\": \"Duplicate Studio\",\n  \"email\": \"CLAY@EXAMPLE.TEST\",\n  \"shopDescription\": \"Should conflict\",\n  \"makerCategories\": [\"ceramics\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "List All Seller Profiles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Get Seller Profile By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/{{sellerId}}"
+          }
+        },
+        {
+          "name": "Replace Seller Profile (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shopName\": \"Clay Studio Updated\",\n  \"email\": \"clay@example.test\",\n  \"shopDescription\": \"Handcrafted stoneware and ceramics\",\n  \"makerCategories\": [\"ceramics\", \"stoneware\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/{{sellerId}}"
+          }
+        },
+        {
+          "name": "Patch Seller Profile (Partial Update)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shopDescription\": \"Updated studio description only\"\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/{{sellerId}}"
+          }
+        },
+        {
+          "name": "Patch Seller Profile - Explicit Null (Expect 400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shopName\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/{{sellerId}}"
+          }
+        },
+        {
+          "name": "Search Sellers By Tag (ceramics)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/search?tag=ceramics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Product Listings",
+      "item": [
+        {
+          "name": "Create Product Listing (Glazed tea mug)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"Glazed tea mug\",\n  \"description\": \"Handmade blue stoneware mug\",\n  \"categoryTags\": [\"drinkware\"],\n  \"ownerId\": {{sellerId}}\n}"
+            },
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "List All Product Listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "Get Product Listing By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{productId}}"
+          }
+        },
+        {
+          "name": "Replace Product Listing (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"Glazed Stoneware Tea Mug\",\n  \"description\": \"Wheel-thrown blue stoneware mug\",\n  \"categoryTags\": [\"drinkware\", \"stoneware\"],\n  \"ownerId\": {{sellerId}}\n}"
+            },
+            "url": "{{baseUrl}}/api/listings/{{productId}}"
+          }
+        },
+        {
+          "name": "Patch Product Listing (Clear Tags)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryTags\": []\n}"
+            },
+            "url": "{{baseUrl}}/api/listings/{{productId}}"
+          }
+        },
+        {
+          "name": "Search Products By Tag (drinkware)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/search?tag=drinkware"
+          }
+        },
+        {
+          "name": "Find Products By Owner ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/by-owner/{{sellerId}}"
+          }
+        },
+        {
+          "name": "Find Products By Unknown Owner (Expect 404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/by-owner/99999"
+          }
+        }
+      ]
+    }
+  ]
+}
